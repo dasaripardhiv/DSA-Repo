@@ -1,0 +1,128 @@
+DAY 1 DSA 3/13/2026
+ODD OR EVEN PROBLEM IN JAVA
+
+import java.util.*;
+class Solution {
+    static boolean isEven(int n) {
+        return n%2==0;
+    }
+       
+        public static void main(String[] args){
+      Scanner s = new Scanner(System.in);
+      int num = s.nextInt();
+      System.out.println(isEven(num));
+        
+        }
+}
+ANOTHER WAY TO THIS:
+_____________________
+1. Pure Function (Bitwise Check):
+public class Solution {
+    public static boolean isEven(int n) {
+        return (n & 1) == 0; // bitwise check
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isEven(4));  // true
+        System.out.println(isEven(7));  // false
+    }
+}
+______________________________________________
+2.Unit-Test Driven Approach (JUnit 5):
+
+// File: Solution.java
+public class Solution {
+    public static boolean isEven(int n) {
+        return (n & 1) == 0;
+    }
+}
+
+// File: SolutionTest.java
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class SolutionTest {
+    @Test
+    void testEvenNumbers() {
+        assertTrue(Solution.isEven(2));
+        assertTrue(Solution.isEven(100));
+    }
+
+    @Test
+    void testOddNumbers() {
+        assertFalse(Solution.isEven(3));
+        assertFalse(Solution.isEven(101));
+    }
+}
+Run with mvn test or your IDE’s JUnit runner.
+
+___________________________________________________
+3. Functional Interface (Streams):
+
+import java.util.function.IntPredicate;
+import java.util.stream.IntStream;
+
+public class Solution {
+    static final IntPredicate isEven = n -> (n & 1) == 0;
+
+    public static void main(String[] args) {
+        System.out.println(isEven.test(42)); // true
+
+        // Example usage in streams
+        IntStream.range(1, 10)
+                 .filter(isEven)
+                 .forEach(System.out::println); // prints 2,4,6,8
+    }
+}
+________________________________________________________________
+4. Enterprise Utility Class
+
+public final class NumberUtils {
+    private NumberUtils() {
+        // prevent instantiation
+    }
+
+    public static boolean isEven(int n) {
+        return (n & 1) == 0;
+    }
+}
+
+// Usage
+public class Demo {
+    public static void main(String[] args) {
+        System.out.println(NumberUtils.isEven(20)); // true
+    }
+}
+____________________________________________________________________
+
+5. Defensive Programming
+
+public class Solution {
+    public static boolean isEven(Integer n) {
+        if (n == null) {
+            throw new IllegalArgumentException("Input cannot be null");
+        }
+        return (n & 1) == 0;
+    }
+
+    public static void main(String[] args) {
+        try {
+            System.out.println(isEven(10));   // true
+            System.out.println(isEven(null)); // throws exception
+        } catch (IllegalArgumentException e) {
+            System.err.println("Error: " + e.getMessage());
+        }
+    }
+}
+________________________________________________________________________
+
+✨ Summary of Industrial Practices
+- Pure function → clean, efficient logic.
+- Unit tests → automated validation.
+- Functional interface → modern Java style, reusable in streams.
+- Utility class → enterprise convention for shared logic.
+- Defensive programming → robust error handling.
+
+
+
+
